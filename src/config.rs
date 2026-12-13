@@ -104,7 +104,7 @@ pub struct Config {
 
 impl Config {
     pub fn load() -> Self {
-        // Accept the alternate variable names used by the old Python exporters' README
+        // Also accept the long-form variable names (CLICKHOUSE_USERNAME, ...)
         for (alias, canonical) in [
             ("CLICKHOUSE_USERNAME", "CLICKHOUSE_USER"),
             ("CLICKHOUSE_PASSWORD", "CLICKHOUSE_PASS"),

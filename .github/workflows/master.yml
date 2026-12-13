@@ -5,6 +5,19 @@ on:
   push:
     branches:
       - 'master'
+    # Only rebuild when something that ends up in the image changes
+    paths:
+      - 'src/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'Dockerfile'
+      - 'tables.sql'
+      - 'scripts/**'
+      - '.github/workflows/master.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:

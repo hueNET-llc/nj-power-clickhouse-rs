@@ -110,7 +110,7 @@ impl ClickHouse {
 }
 
 /// Drains the batch queue into ClickHouse, retrying each batch until it succeeds
-/// (like the Python exporters). With `ch == None` (dry run) rows are printed instead.
+/// With `ch == None` (dry run) rows are printed instead.
 /// Returns once every sender is dropped and the queue is empty.
 pub async fn run_inserter(ch: Option<ClickHouse>, mut rx: mpsc::Receiver<Batch>) {
     while let Some(batch) = rx.recv().await {
